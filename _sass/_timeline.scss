@@ -1,0 +1,136 @@
+/*******************************************************************************
+ * Timeline (_includes/timeline.html)
+ ******************************************************************************/
+
+.timeline {
+  --tl-vertical: 0;
+  --lanes: 3;
+  --row: 30px;
+  position: relative;
+  margin: 2.5rem 0 2rem;
+  height: calc(2 * var(--lanes) * var(--row) + 64px);
+  font-size: 0.9rem;
+
+  .tl-axis {
+    position: absolute; left: 0; right: 0;
+    top: 50%; height: 1px;
+    background: var(--global-text-color);
+    opacity: 0.6;
+  }
+  .tl-years span {
+    position: absolute; top: calc(50% + 6px);
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .tl-items { list-style: none; margin: 0; padding: 0; }
+
+  .tl-item {
+    position: absolute; left: var(--x, 0); top: 50%;
+    width: 0; height: 0;
+    z-index: 1;
+    &:hover, &:focus-within, &.is-open { z-index: 5; }
+  }
+
+  .tl-mark {
+    all: unset;
+    cursor: pointer;
+    position: absolute;
+    left: 0;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    /* above the axis by default */
+    bottom: -5px;
+    &:focus-visible .tl-label { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
+  }
+  .tl-dot {
+    order: 3;
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--global-text-color);
+    background: var(--global-bg-color);
+    transition: transform 0.15s ease;
+  }
+  .tl-label {
+    order: 1;
+    white-space: nowrap;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: var(--global-text-color);
+    margin-bottom: calc(var(--lane, 0) * var(--row) + 8px);
+    position: relative;
+    &::after { /* stem */
+      content: ""; position: absolute; left: 50%; top: 100%;
+      width: 1px; height: calc(var(--lane, 0) * var(--row) + 8px);
+      background: var(--global-divider-color);
+    }
+  }
+  .tl-when { display: none; }
+
+  .is-below .tl-mark {
+    bottom: auto; top: -5px;
+    .tl-dot { order: 1; }
+    .tl-label { order: 3; margin-bottom: 0; margin-top: calc(var(--lane, 0) * var(--row) + 26px); }
+    .tl-label::after { top: auto; bottom: 100%; height: calc(var(--lane, 0) * var(--row) + 26px); }
+  }
+
+  .is-studied .tl-dot { background: var(--global-theme-color); border-color: var(--global-theme-color); }
+  .tl-item:hover .tl-dot, .tl-item.is-open .tl-dot, .tl-mark:focus-visible .tl-dot { transform: scale(1.4); }
+  .tl-item:hover .tl-label, .tl-item.is-open .tl-label { color: var(--global-theme-color); }
+
+  .tl-card {
+    position: absolute;
+    top: 14px;
+    width: min(320px, 85vw);
+    padding: 0.75rem 0.9rem;
+    background: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+    font-size: 0.85rem; line-height: 1.45;
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s;
+    p { margin: 0 0 0.4rem; }
+    &::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  }
+  .is-below .tl-card::before { top: auto; bottom: -14px; }
+  .is-below .tl-card { top: auto; bottom: 14px; }
+  .tl-item:hover .tl-card, .tl-item:focus-within .tl-card, .tl-item.is-open .tl-card {
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .tl-card-head { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
+    span { color: var(--global-text-color-light); } }
+  .tl-card-title { font-style: italic; }
+  .tl-card-authors { color: var(--global-text-color-light); }
+  .tl-card-next { border-left: 2px solid var(--global-theme-color); padding-left: 0.5rem; }
+  .tl-card-foot { display: flex; justify-content: space-between; margin: 0;
+    a { color: var(--global-theme-color); }
+    span { color: var(--global-text-color-light); } }
+
+  /* Narrow screens: vertical list, card opens inline */
+  @media (max-width: 576px) {
+    --tl-vertical: 1;
+    height: auto;
+    .tl-axis { top: 0; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; }
+    .tl-years { display: none; }
+    .tl-item { position: relative; left: 0; top: 0; width: auto; height: auto; padding: 0.35rem 0; }
+    .tl-mark, .is-below .tl-mark {
+      position: static; transform: none;
+      flex-direction: row; align-items: center; gap: 0.6rem;
+      .tl-dot { order: 1; flex: none; }
+      .tl-label { order: 2; margin: 0; padding: 0; }
+      .tl-label::after { display: none; }
+      .tl-when { order: 3; display: inline; color: var(--global-text-color-light); font-size: 0.8rem; }
+    }
+    .tl-card, .is-below .tl-card {
+      position: static; width: auto; margin: 0.4rem 0 0.3rem 1.4rem;
+      box-shadow: none; display: none; transform: none;
+    }
+    .tl-item:hover .tl-card, .tl-item:focus-within .tl-card { display: none; }
+    .tl-item.is-open .tl-card { display: block; opacity: 1; visibility: visible; }
+  }
+}
+
+.note-list { padding-left: 1.2rem; li { margin-bottom: 0.4rem; } }

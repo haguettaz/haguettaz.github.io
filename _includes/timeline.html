@@ -1,0 +1,95 @@
+{%- comment -%}
+  Horizontal timeline. Data: _data/timelines/<name>.yml.
+  Usage: {% include timeline.html %} with "timeline: <name>" in the page front matter,
+  or {% include timeline.html name="<name>" %}.
+{%- endcomment -%}
+{%- assign tl_name = include.name | default: page.timeline -%}
+{%- assign tl_items = site.data.timelines[tl_name] | sort: "date" -%}
+<div class="timeline" data-timeline>
+  <div class="tl-axis" aria-hidden="true"></div>
+  <ol class="tl-items">
+  {%- for p in tl_items %}
+    <li class="tl-item{% if p.studied %} is-studied{% endif %}" data-date="{{ p.date }}">
+      <button type="button" class="tl-mark" aria-expanded="false">
+        <span class="tl-dot"></span>
+        <span class="tl-label">{{ p.short | escape }}</span>
+        <span class="tl-when">{{ p.date | date: "%b %Y" }}</span>
+      </button>
+      <div class="tl-card" role="tooltip">
+        <p class="tl-card-head"><strong>{{ p.short | escape }}</strong> <span>{{ p.venue | escape }} · {{ p.date | date: "%b %Y" }}</span></p>
+        <p class="tl-card-title">{{ p.title | escape }}</p>
+        <p class="tl-card-authors">{{ p.authors | escape }}</p>
+        <p>{{ p.idea | escape }}</p>
+        {%- if p.next %}<p class="tl-card-next">{{ p.next | escape }}</p>{% endif %}
+        <p class="tl-card-foot"><a href="{{ p.url }}">paper</a><span>{% if p.studied %}studied{% else %}not yet studied{% endif %}</span></p>
+      </div>
+    </li>
+  {%- endfor %}
+  </ol>
+  <div class="tl-years" aria-hidden="true"></div>
+</div>
+<script>
+(function () {
+  if (window.__timelineInit) return; window.__timelineInit = true;
+  function t(s) { var a = s.split('-').map(Number); return a[0] + ((a[1] || 1) - 1) / 12 + ((a[2] || 1) - 1) / 365; }
+  function layout(root) {
+    var items = [].slice.call(root.querySelectorAll('.tl-item'));
+    if (!items.length) return;
+    var vertical = getComputedStyle(root).getPropertyValue('--tl-vertical').trim() === '1';
+    root.classList.toggle('is-vertical', vertical);
+    if (vertical) return;
+    var xs = items.map(function (li) { return t(li.dataset.date); });
+    var lo = Math.floor(Math.min.apply(null, xs)), hi = Math.ceil(Math.max.apply(null, xs) + 0.01);
+    var pad = (hi - lo) * 0.03; lo -= pad; hi += pad;
+    var W = root.clientWidth, lanes = [], used = 0;
+    items.forEach(function (li, i) {
+      var x = (xs[i] - lo) / (hi - lo) * W;
+      var w = li.querySelector('.tl-label').offsetWidth + 10;
+      var lane = 0;
+      while (lanes[lane] !== undefined && lanes[lane] > x - w / 2) lane++;
+      lanes[lane] = x + w / 2;
+      used = Math.max(used, lane);
+      li.style.setProperty('--x', x + 'px');
+      li.style.setProperty('--side', lane % 2 ? 1 : -1);
+      li.style.setProperty('--lane', Math.floor(lane / 2));
+      li.classList.toggle('is-below', lane % 2 === 1);
+    });
+    root.style.setProperty('--lanes', Math.floor(used / 2) + 1);
+    var ys = root.querySelector('.tl-years'), h = '';
+    var step = hi - lo > 12 ? 2 : 1;
+    for (var y = Math.ceil(lo); y <= hi; y += step) h += '<span style="left:' + ((y - lo) / (hi - lo) * W) + 'px">' + y + '</span>';
+    ys.innerHTML = h;
+  }
+  function place(li) {
+    var root = li.closest('.timeline'), card = li.querySelector('.tl-card');
+    if (root.classList.contains('is-vertical')) { card.style.left = ''; return; }
+    var x = parseFloat(li.style.getPropertyValue('--x')), w = card.offsetWidth, W = root.clientWidth;
+    card.style.left = Math.max(0, Math.min(W - w, x - w / 2)) - x + 'px';
+  }
+  function closeAll(except) {
+    document.querySelectorAll('.tl-item.is-open').forEach(function (li) {
+      if (li !== except) { li.classList.remove('is-open'); li.querySelector('.tl-mark').setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  function init() {
+    var roots = document.querySelectorAll('[data-timeline]');
+    roots.forEach(function (root) {
+      layout(root);
+      root.querySelectorAll('.tl-item').forEach(function (li) {
+        var b = li.querySelector('.tl-mark');
+        li.addEventListener('mouseenter', function () { place(li); });
+        b.addEventListener('focus', function () { place(li); });
+        b.addEventListener('click', function () {
+          var open = !li.classList.contains('is-open');
+          closeAll(li); li.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open);
+          if (open) place(li);
+        });
+      });
+      if (window.ResizeObserver) new ResizeObserver(function () { layout(root); }).observe(root);
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.tl-item')) closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>

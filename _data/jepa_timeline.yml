@@ -1,7 +1,0 @@
-- title: "MoCo"
-  authors: "He, Fan, Wu, Xie, Girshick"
-  date: 2019-11
-  venue: "CVPR 2020"
-  url: "https://arxiv.org/abs/1911.05722"
-  idea: "Momentum (EMA) target encoder with no gradient; reused in BYOL, DINO, I-JEPA, V-JEPA."
-  studied: true

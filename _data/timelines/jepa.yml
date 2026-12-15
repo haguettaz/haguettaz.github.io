@@ -1,0 +1,115 @@
+# One entry per paper. date: first public release (arXiv v1 or equivalent), YYYY-MM-DD.
+# studied: true fills the dot. "next" (optional) says what later work reuses.
+- short: MoCo
+  title: "Momentum Contrast for Unsupervised Visual Representation Learning"
+  authors: "Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, Ross Girshick"
+  date: "2019-11-13"
+  venue: "CVPR 2020"
+  url: "https://arxiv.org/abs/1911.05722"
+  studied: true
+  idea: "Contrastive learning as dictionary look-up with the InfoNCE loss. A queue of past keys decouples dictionary size from batch size, and a key encoder updated as an exponential moving average of the query encoder (no gradient) keeps the queued keys consistent."
+  next: "The EMA target encoder returns in BYOL, DINO, I-JEPA and V-JEPA."
+- short: SimCLR
+  title: "A Simple Framework for Contrastive Learning of Visual Representations"
+  authors: "Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton"
+  date: "2020-02-13"
+  venue: "ICML 2020"
+  url: "https://arxiv.org/abs/2002.05709"
+  studied: false
+  idea: "In-batch negatives only, no queue or momentum encoder. Strong augmentations, a projection head and large batches carry most of the performance."
+- short: BYOL
+  title: "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning"
+  authors: "Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre H. Richemond, et al."
+  date: "2020-06-13"
+  venue: "NeurIPS 2020"
+  url: "https://arxiv.org/abs/2006.07733"
+  studied: false
+  idea: "No negatives: an online network with a predictor regresses the output of an EMA target network, and does not collapse in practice."
+- short: SwAV
+  title: "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments"
+  authors: "Mathilde Caron, Ishan Misra, Julien Mairal, Priya Goyal, Piotr Bojanowski, Armand Joulin"
+  date: "2020-06-17"
+  venue: "NeurIPS 2020"
+  url: "https://arxiv.org/abs/2006.09882"
+  studied: false
+  idea: "Online clustering: one view predicts the prototype assignment of another, with balanced assignments (Sinkhorn-Knopp) preventing collapse."
+- short: SimSiam
+  title: "Exploring Simple Siamese Representation Learning"
+  authors: "Xinlei Chen, Kaiming He"
+  date: "2020-11-20"
+  venue: "CVPR 2021"
+  url: "https://arxiv.org/abs/2011.10566"
+  studied: false
+  idea: "The EMA is not needed to avoid collapse: a predictor plus a stop-gradient on one branch is enough."
+- short: Barlow Twins
+  title: "Barlow Twins: Self-Supervised Learning via Redundancy Reduction"
+  authors: "Jure Zbontar, Li Jing, Ishan Misra, Yann LeCun, Stéphane Deny"
+  date: "2021-03-04"
+  venue: "ICML 2021"
+  url: "https://arxiv.org/abs/2103.03230"
+  studied: false
+  idea: "Collapse prevented by a loss on embedding statistics: the cross-correlation matrix of two views is pushed toward the identity."
+- short: DINO
+  title: "Emerging Properties in Self-Supervised Vision Transformers"
+  authors: "Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou, Julien Mairal, Piotr Bojanowski, Armand Joulin"
+  date: "2021-04-29"
+  venue: "ICCV 2021"
+  url: "https://arxiv.org/abs/2104.14294"
+  studied: false
+  idea: "Self-distillation: a student ViT matches the centered, sharpened output of an EMA teacher across multi-crop views."
+- short: LeCun 2022
+  title: "A Path Towards Autonomous Machine Intelligence"
+  authors: "Yann LeCun"
+  date: "2022-06-27"
+  venue: "OpenReview position paper"
+  url: "https://openreview.net/forum?id=BZ5a1r-kVsf"
+  studied: false
+  idea: "Coins the name JEPA: predict the representation of one input from that of another, in latent space, as the building block of a hierarchical world model."
+- short: I-JEPA
+  title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
+  authors: "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas"
+  date: "2023-01-19"
+  venue: "CVPR 2023"
+  url: "https://arxiv.org/abs/2301.08243"
+  studied: false
+  idea: "From a visible context block, a predictor estimates the EMA target encoder's embeddings of masked target blocks, without hand-crafted augmentations."
+- short: V-JEPA
+  title: "Revisiting Feature Prediction for Learning Visual Representations from Video"
+  authors: "Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mahmoud Assran, Nicolas Ballas"
+  date: "2024-02-15"
+  venue: "TMLR 2024"
+  url: "https://arxiv.org/abs/2404.08471"
+  studied: false
+  idea: "I-JEPA extended to video: masked spatio-temporal regions predicted in feature space, with feature prediction as the only objective."
+- short: LeJEPA
+  title: "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics"
+  authors: "Randall Balestriero, Yann LeCun"
+  date: "2025-11-11"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2511.08544"
+  studied: false
+  idea: "The isotropic Gaussian is argued to be the optimal embedding distribution; SIGReg enforces it, removing EMA and stop-gradient."
+- short: LeWM
+  title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels"
+  authors: "Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, Randall Balestriero"
+  date: "2026-03-13"
+  venue: "NeurIPS 2026"
+  url: "https://arxiv.org/abs/2603.19312"
+  studied: false
+  idea: "World model trained end to end from pixels with two losses, next-embedding prediction and a Gaussian regularizer, with no EMA or pre-trained encoder."
+- short: INTACT
+  title: "INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models"
+  authors: "Junhan Sun, Hao Zhao, Guofeng Zhang"
+  date: "2026-07-28"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2607.26056"
+  studied: false
+  idea: "The JEPA predictor maps a latent intent (a state change or displacement toward a goal) to an action, giving a policy without planning search."
+- short: SADL
+  title: "SADL: On the Demand-Supply Geometry of Representation Collapse"
+  authors: "Junhan Sun, Yigui Feng, Mingzhe Liu, Haoyan Xu, Lei Ye, Ziqi Han, Hanru Bai, Yanzhao Zhang, Hao Zhao, Guofeng Zhang"
+  date: "2026-11-16"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2611.21596"
+  studied: false
+  idea: "Supply and Demand Loss: collapse arises when a batch-normalized projector demands more representation differences than the encoder supplies; the encoder is constrained only then."
