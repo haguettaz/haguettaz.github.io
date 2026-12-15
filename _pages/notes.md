@@ -3,7 +3,7 @@ layout: page
 title: notes
 permalink: /notes/
 nav: true
-nav_order: 5
+nav_order: 2
 ---
 ## Self-supervised learning: from MoCo to JEPA
 {% for p in site.data.jepa_timeline %}
