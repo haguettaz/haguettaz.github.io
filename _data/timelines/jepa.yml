@@ -73,6 +73,15 @@
   url: "https://arxiv.org/abs/2301.08243"
   studied: false
   idea: "From a visible context block, a predictor estimates the EMA target encoder's embeddings of masked target blocks, without hand-crafted augmentations."
+- short: DINOv2
+  title: "DINOv2: Learning Robust Visual Features without Supervision"
+  authors: "Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy V. Vo, Marc Szafraniec, et al. (Meta)"
+  date: "2023-04-14"
+  venue: "TMLR 2024"
+  url: "https://arxiv.org/abs/2304.07193"
+  studied: false
+  idea: "Scales DINO to a 1B-parameter ViT trained on 142M automatically curated images, adding iBOT's masked-patch prediction and a KoLeo regularizer that spreads features, then distills into smaller models."
+  next: "Builds on DINO's EMA teacher; the masked-patch target in latent space is the same ingredient I-JEPA isolates."
 - short: V-JEPA
   title: "Revisiting Feature Prediction for Learning Visual Representations from Video"
   authors: "Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mahmoud Assran, Nicolas Ballas"
@@ -81,6 +90,15 @@
   url: "https://arxiv.org/abs/2404.08471"
   studied: false
   idea: "I-JEPA extended to video: masked spatio-temporal regions predicted in feature space, with feature prediction as the only objective."
+- short: DINOv3
+  title: "DINOv3"
+  authors: "Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, et al. (26 authors, Meta)"
+  date: "2025-08-13"
+  venue: "NeurIPS 2026"
+  url: "https://arxiv.org/abs/2508.10104"
+  studied: false
+  idea: "Scales DINOv2 to a 7B-parameter ViT and larger curated data, and adds Gram anchoring: patch-feature similarity matrices are kept close to those of an earlier checkpoint, so dense features stop degrading during long training."
+  next: "Shows that the EMA-teacher recipe needs an explicit fix for dense features at scale."
 - short: LeJEPA
   title: "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics"
   authors: "Randall Balestriero, Yann LeCun"
@@ -105,6 +123,24 @@
   url: "https://arxiv.org/abs/2607.26056"
   studied: false
   idea: "The JEPA predictor maps a latent intent (a state change or displacement toward a goal) to an action, giving a policy without planning search."
+- short: PHR
+  title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
+  authors: "Randall Balestriero, Yann LeCun"
+  date: "2026-10-29"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2610.39302"
+  studied: false
+  idea: "Proves that JEPAs trained separately on different modalities learn the same representation up to a rotation when positive pairs are two views of one scene, with bounded misalignment otherwise. A 109M-parameter text JEPA aligns with vision encoders better than LLMs up to 72B."
+  next: "Theory from the LeJEPA authors: the choice of views, more than scale, decides what a JEPA learns."
+- short: PRH critique
+  title: "Same-State Pairs Make One JEPA Proof of the Platonic Representation Hypothesis Vacuous"
+  authors: "Xin Li"
+  date: "2026-11-13"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2611.16182"
+  studied: false
+  idea: "Critique of the Platonic JEPA paper: when positive pairs are views of the same world state, the pairing kernel is the identity, so every centered, whitened function of the state is a global minimizer and the uniqueness the theorem needs fails. Only the paper's lower bound on misalignment survives."
+  next: "Replaces the claimed theorem with a map of what removes the rotation and permutation ambiguity: paired samples, anchors, calibrated noise."
 - short: SADL
   title: "SADL: On the Demand-Supply Geometry of Representation Collapse"
   authors: "Junhan Sun, Yigui Feng, Mingzhe Liu, Haoyan Xu, Lei Ye, Ziqi Han, Hanru Bai, Yanzhao Zhang, Hao Zhao, Guofeng Zhang"

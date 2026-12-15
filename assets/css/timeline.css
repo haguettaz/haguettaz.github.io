@@ -1,0 +1,70 @@
+/* Paper timeline, used by _includes/timeline.html or timeline.liquid.
+   Plain CSS on purpose: no Sass, no calc(), so neither the old libsass compiler
+   nor jekyll-minifier can rewrite it. Geometry is set by the script in the include. */
+
+.paper-timeline { position: relative; margin: 2.5rem 0 2rem; height: 260px; font-size: 0.9rem; }
+.paper-timeline .pt-axis { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--global-text-color); opacity: 0.6; }
+.paper-timeline .pt-years span { position: absolute; top: 50%; margin-top: 6px; transform: translateX(-50%); font-size: 0.75rem; color: var(--global-text-color-light); opacity: 0.8; pointer-events: none; }
+.paper-timeline .pt-items { list-style: none; margin: 0; padding: 0; }
+.paper-timeline .pt-item { position: absolute; left: 0; top: 50%; width: 0; height: 0; z-index: 1; list-style: none; }
+.paper-timeline .pt-item::before { display: none; }
+.paper-timeline .pt-item:hover, .paper-timeline .pt-item:focus-within, .paper-timeline .pt-item.is-open { z-index: 5; }
+
+.paper-timeline .pt-mark { all: unset; cursor: pointer; position: absolute; left: 0; bottom: -5px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.paper-timeline .pt-mark:focus-visible .pt-label { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
+.paper-timeline .pt-label { order: 1; white-space: nowrap; padding: 1px 4px; border-radius: 3px; color: var(--global-text-color); }
+.paper-timeline .pt-stem { order: 2; display: block; width: 1px; height: 8px; background: var(--global-divider-color); }
+.paper-timeline .pt-dot { order: 3; display: block; box-sizing: border-box; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--global-text-color); background: var(--global-bg-color); transition: transform 0.15s ease; }
+.paper-timeline .pt-when { display: none; }
+
+.paper-timeline .is-below .pt-mark { bottom: auto; top: -5px; }
+.paper-timeline .is-below .pt-dot { order: 1; }
+.paper-timeline .is-below .pt-label { order: 3; }
+
+.paper-timeline .is-studied .pt-dot { background: var(--global-theme-color); border-color: var(--global-theme-color); }
+.paper-timeline .pt-item:hover .pt-dot, .paper-timeline .pt-item.is-open .pt-dot, .paper-timeline .pt-mark:focus-visible .pt-dot { transform: scale(1.4); }
+.paper-timeline .pt-item:hover .pt-label, .paper-timeline .pt-item.is-open .pt-label { color: var(--global-theme-color); }
+
+.paper-timeline .pt-card { position: absolute; top: 14px; left: 0; width: 320px; max-width: 85vw; padding: 0.75rem 0.9rem; background: var(--global-card-bg-color); color: var(--global-text-color); border: 1px solid var(--global-divider-color); border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); font-size: 0.85rem; line-height: 1.45; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s; }
+.paper-timeline .pt-card p { margin: 0 0 0.4rem; }
+.paper-timeline .pt-card::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.paper-timeline .pt-item:hover .pt-card, .paper-timeline .pt-item:focus-within .pt-card, .paper-timeline .pt-item.is-open .pt-card { opacity: 1; visibility: visible; transform: none; }
+.paper-timeline .pt-card-head { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.paper-timeline .pt-card-head span, .paper-timeline .pt-card-authors, .paper-timeline .pt-card-foot span { color: var(--global-text-color-light); }
+.paper-timeline .pt-card-title { font-style: italic; }
+.paper-timeline .pt-card-next { border-left: 2px solid var(--global-theme-color); padding-left: 0.5rem; }
+.paper-timeline .pt-card-foot { display: flex; justify-content: space-between; margin: 0; }
+.paper-timeline .pt-card-foot a { color: var(--global-theme-color); }
+
+/* Narrow screens: vertical list, tap to open a card inline */
+.paper-timeline.is-vertical { height: auto; }
+.paper-timeline.is-vertical .pt-axis { top: 0; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; }
+.paper-timeline.is-vertical .pt-years { display: none; }
+.paper-timeline.is-vertical .pt-item { position: relative; left: 0; top: 0; width: auto; height: auto; padding: 0.35rem 0; }
+.paper-timeline.is-vertical .pt-mark { position: static; transform: none; flex-direction: row; align-items: center; gap: 0.6rem; }
+.paper-timeline.is-vertical .pt-dot { order: 1; flex: none; }
+.paper-timeline.is-vertical .pt-stem { display: none; }
+.paper-timeline.is-vertical .pt-label { order: 2; margin: 0; padding: 0; }
+.paper-timeline.is-vertical .pt-when { order: 3; display: inline; color: var(--global-text-color-light); font-size: 0.8rem; }
+.paper-timeline.is-vertical .pt-card { position: static; width: auto; max-width: none; margin: 0.4rem 0 0.3rem 1.4rem; box-shadow: none; display: none; transform: none; }
+.paper-timeline.is-vertical .pt-item.is-open .pt-card { display: block; opacity: 1; visibility: visible; }
+
+.note-list { padding-left: 1.2rem; }
+.note-list li { margin-bottom: 0.4rem; }
+
+/* Zoom and pan */
+.pt-tools { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 1.5rem 0 -1.5rem; }
+.pt-tools[hidden] { display: none; }
+.pt-hint { margin-right: auto; font-size: 0.8rem; color: var(--global-text-color-light); }
+.pt-btn { min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid var(--global-divider-color); border-radius: 6px; background: var(--global-bg-color); color: var(--global-text-color); font-size: 1rem; line-height: 1; cursor: pointer; }
+.pt-btn.pt-reset { font-size: 0.8rem; }
+.pt-btn:hover:not(:disabled) { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+.pt-btn:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 2px; }
+.pt-btn:disabled { opacity: 0.4; cursor: default; }
+.paper-timeline { overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.paper-timeline.is-zoomed { cursor: grab; }
+.paper-timeline.is-dragging { cursor: grabbing; }
+.paper-timeline.is-dragging .pt-card { visibility: hidden; }
+.paper-timeline .pt-years span.is-major { color: var(--global-text-color); }
+.paper-timeline .pt-card { user-select: text; -webkit-user-select: text; }
+.paper-timeline.is-vertical { overflow: visible; touch-action: auto; }
