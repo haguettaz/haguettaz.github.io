@@ -112,6 +112,15 @@
   studied: false
   key: true
   idea: "The isotropic Gaussian is argued to be the optimal embedding distribution; SIGReg enforces it, removing EMA and stop-gradient."
+- short: DirectPred
+  title: "Understanding self-supervised learning dynamics without contrastive pairs"
+  authors: "Yuandong Tian, Xinlei Chen, Surya Ganguli"
+  date: "2021-02-12"
+  venue: "ICML 2021"
+  url: "https://arxiv.org/abs/2102.06810"
+  studied: false
+  idea: "Analyzes the learning dynamics of BYOL and SimSiam in linear networks to explain why they do not collapse without negative pairs. The theory accounts for the roles of the predictor, the stop-gradient, the EMA and weight decay, and shows that the predictor aligns with the eigenspace of the representation correlation matrix. DirectPred sets the linear predictor from these statistics instead of training it, and matches a two-layer predictor on ImageNet."
+  next: "The first theory of non-collapse in predictor-based methods, the family I-JEPA and V-JEPA belong to."
 - short: LeWM
   title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels"
   authors: "Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, Randall Balestriero"
