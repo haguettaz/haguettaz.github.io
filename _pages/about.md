@@ -18,7 +18,7 @@ I did my PhD at ETH Zürich under Prof. Hans-Andrea Loeliger, studying how recur
 The thesis is accessible [here](assets/pdf/thesis.pdf).
 
 I work with [(Forney-style) factor graphs](https://www.isiweb.ee.ethz.ch/papers/arch/aloe-2004-spmagffg.pdf) to think through problems and design algorithms. 
-These diagrams give a common language to problems in coding theory, signal processing, machine learning and statistical physics.
+These diagrams give a common language to problems in coding theory, signal processing, machine learning, and statistical physics.
 
 I write software in Rust, for code that is safe and fast.
 <!--, and I am currently building a real-time estimation library.-->

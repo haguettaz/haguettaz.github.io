@@ -24,6 +24,7 @@
   venue: "NeurIPS 2020"
   url: "https://arxiv.org/abs/2006.07733"
   studied: false
+  key: true
   idea: "No negatives: an online network with a predictor regresses the output of an EMA target network, and does not collapse in practice."
 - short: SwAV
   title: "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments"
@@ -73,6 +74,7 @@
   venue: "CVPR 2023"
   url: "https://arxiv.org/abs/2301.08243"
   studied: false
+  key: true
   idea: "From a visible context block, a predictor estimates the EMA target encoder's embeddings of masked target blocks, without hand-crafted augmentations."
 - short: DINOv2
   title: "DINOv2: Learning Robust Visual Features without Supervision"
@@ -90,6 +92,7 @@
   venue: "TMLR 2024"
   url: "https://arxiv.org/abs/2404.08471"
   studied: false
+  key: true
   idea: "I-JEPA extended to video: masked spatio-temporal regions predicted in feature space, with feature prediction as the only objective."
 - short: DINOv3
   title: "DINOv3"
@@ -107,6 +110,7 @@
   venue: "preprint"
   url: "https://arxiv.org/abs/2511.08544"
   studied: false
+  key: true
   idea: "The isotropic Gaussian is argued to be the optimal embedding distribution; SIGReg enforces it, removing EMA and stop-gradient."
 - short: LeWM
   title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels"
@@ -163,6 +167,7 @@
   title: "Representation Learning with Contrastive Predictive Coding"
   authors: "Aaron van den Oord, Yazhe Li, Oriol Vinyals"
   date: "2018-07-10"
+  key: true
   venue: "preprint"
   url: "https://arxiv.org/abs/1807.03748"
   studied: false
