@@ -1,0 +1,29 @@
+{%- comment -%}
+  TikZ figure component, rendered in the browser by TikZJax (page front matter: tikzjax: true).
+  Usage, one of:
+    {% include components/figure-tikz.liquid src="jepa-architecture" caption="..." id="fig-jepa" %}
+        reads _includes/tikz/jepa-architecture.tikz
+    {% capture code %} \begin{tikzpicture} ... \end{tikzpicture} {% endcapture %}
+    {% include components/figure-tikz.liquid code=code caption="..." %}
+    {% include components/figure-tikz.liquid svg="/assets/img/diagrams/x.svg" caption="..." %}
+        precompiled SVG, no TikZJax needed
+  Options: id (anchor for links, e.g. [Figure](#fig-jepa)), width (CSS width, e.g. "60%"),
+           invert="false" to keep the original colours in dark mode, libraries="positioning,calc".
+  The TikZ code holds only the tikzpicture: TikZJax adds \begin{document} itself.
+{%- endcomment -%}
+{%- include components/_assets.liquid -%}
+{%- if include.src -%}{%- capture tikz_code -%}{%- include tikz/{{ include.src }}.tikz -%}{%- endcapture -%}{%- else -%}{%- assign tikz_code = include.code -%}{%- endif -%}
+<figure class="note-figure{% if include.invert == 'false' %} no-invert{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %}>
+<div class="note-figure-body"{% if include.width %} style="width:{{ include.width }}"{% endif %}>
+{%- if include.svg %}
+<img src="{{ include.svg | relative_url }}" alt="{{ include.alt | default: include.caption | strip_html | escape }}">
+{%- else %}
+<script type="text/tikz"{% if include.libraries %} data-tikz-libraries="{{ include.libraries }}"{% endif %}{% if include.caption %} data-aria-label="{{ include.caption | strip_html | escape }}"{% endif %}>
+{{ tikz_code | strip }}
+</script>
+{%- endif %}
+</div>
+{%- if include.caption %}
+<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+{%- endif %}
+</figure>

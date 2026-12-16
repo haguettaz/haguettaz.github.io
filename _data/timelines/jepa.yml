@@ -15,7 +15,7 @@
   date: "2020-02-13"
   venue: "ICML 2020"
   url: "https://arxiv.org/abs/2002.05709"
-  studied: false
+  studied: true
   idea: "In-batch negatives only, no queue or momentum encoder. Strong augmentations, a projection head and large batches carry most of the performance."
 - short: BYOL
   title: "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning"
@@ -31,7 +31,7 @@
   date: "2020-06-17"
   venue: "NeurIPS 2020"
   url: "https://arxiv.org/abs/2006.09882"
-  studied: false
+  studied: true
   idea: "Online clustering: one view predicts the prototype assignment of another, with balanced assignments (Sinkhorn-Knopp) preventing collapse."
 - short: SimSiam
   title: "Exploring Simple Siamese Representation Learning"
@@ -64,7 +64,8 @@
   venue: "OpenReview position paper"
   url: "https://openreview.net/forum?id=BZ5a1r-kVsf"
   studied: false
-  idea: "Coins the name JEPA: predict the representation of one input from that of another, in latent space, as the building block of a hierarchical world model."
+  key: true
+  idea: "Coins the name JEPA: predict the representation of one input from that of another, in latent space. Proposes H-JEPA, a stack of JEPAs at increasing time scales, as the building block of a hierarchical world model for planning."
 - short: I-JEPA
   title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
   authors: "Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas"
@@ -123,7 +124,16 @@
   url: "https://arxiv.org/abs/2607.26056"
   studied: false
   idea: "The JEPA predictor maps a latent intent (a state change or displacement toward a goal) to an action, giving a policy without planning search."
-- short: PHR
+- short: H-JEPA
+  title: "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning"
+  authors: "Wancong Zhang, Basile Terver, Michael Rabbat, Yann LeCun, Randall Balestriero"
+  date: "2026-10-05"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2610.06805"
+  studied: false
+  idea: "First end-to-end implementation of the hierarchical JEPA proposed in LeCun's 2022 position paper: a stack of action-conditioned JEPA world models, each predicting over a coarser time stride in its own latent space. Planning runs top-down, each level's predictions serving as subgoals for the level below; on Visual AntMaze, three levels raise success from 18% to 73% with less planner compute."
+  next: "Its first level is LeWM, and its inverse-dynamics term follows PLDM."
+- short: PRH
   title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
   authors: "Randall Balestriero, Yann LeCun"
   date: "2026-10-29"
@@ -149,3 +159,39 @@
   url: "https://arxiv.org/abs/2611.21596"
   studied: false
   idea: "Supply and Demand Loss: collapse arises when a batch-normalized projector demands more representation differences than the encoder supplies; the encoder is constrained only then."
+- short: CPC
+  title: "Representation Learning with Contrastive Predictive Coding"
+  authors: "Aaron van den Oord, Yazhe Li, Oriol Vinyals"
+  date: "2018-07-10"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/1807.03748"
+  studied: false
+  idea: "Encodes a sequence into latents, summarizes the past with an autoregressive context network, and predicts future latents rather than future inputs. Introduces the InfoNCE loss, a softmax over one positive and many negatives that lower-bounds mutual information. Tested on audio, images, text and reinforcement learning."
+  next: "InfoNCE is the loss of MoCo and SimCLR, and predicting in latent space anticipates JEPA. The closest of these papers to time series."
+- short: MoCo v2
+  title: "Improved Baselines with Momentum Contrastive Learning"
+  authors: "Xinlei Chen, Haoqi Fan, Ross Girshick, Kaiming He"
+  date: "2020-03-09"
+  venue: "technical report"
+  url: "https://arxiv.org/abs/2003.04297"
+  studied: true
+  idea: "Adds two SimCLR ingredients to MoCo, an MLP projection head and stronger augmentation (including blur), plus a cosine learning-rate schedule. Reaches 71.1% ImageNet linear top-1 with a ResNet-50 after 800 epochs, at batch size 256."
+  next: "Shows that the queue and momentum encoder match SimCLR without large batches."
+- short: SimCLR v2
+  title: "Big Self-Supervised Models are Strong Semi-Supervised Learners"
+  authors: "Ting Chen, Simon Kornblith, Kevin Swersky, Mohammad Norouzi, Geoffrey Hinton"
+  date: "2020-06-17"
+  venue: "NeurIPS 2020"
+  url: "https://arxiv.org/abs/2006.10029"
+  studied: false
+  idea: "Pretrains much larger ResNets with SimCLR and a deeper projection head, fine-tunes on a few labels, then distills into smaller networks using unlabeled data. Bigger self-supervised models are more label-efficient: 73.9% ImageNet top-1 with 1% of the labels."
+  next: "Self-supervised pretraining as the first step of a semi-supervised pipeline."
+- short: MoCo v3
+  title: "An Empirical Study of Training Self-Supervised Vision Transformers"
+  authors: "Xinlei Chen, Saining Xie, Kaiming He"
+  date: "2021-04-05"
+  venue: "ICCV 2021"
+  url: "https://arxiv.org/abs/2104.02057"
+  studied: false
+  idea: "Drops the queue and uses large-batch in-batch negatives with a momentum encoder and a prediction head. Studies why self-supervised ViT training is unstable and stabilizes it by freezing the random patch-projection layer."
+  next: "Brings the momentum encoder to Vision Transformers, the backbone of DINO, I-JEPA and V-JEPA."

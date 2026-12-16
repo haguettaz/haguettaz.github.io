@@ -1,0 +1,9 @@
+{%- comment -%}
+  Loads the component stylesheet and script once per page, on the first component used.
+  Included by every component; do not call it directly.
+{%- endcomment -%}
+{%- unless components_assets_loaded -%}
+{%- assign components_assets_loaded = true -%}
+<link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url | bust_file_cache }}">
+<script defer src="{{ '/assets/js/components.js' | relative_url | bust_file_cache }}"></script>
+{%- endunless -%}

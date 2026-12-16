@@ -1,0 +1,22 @@
+\definecolor{blk}{RGB}{226,230,235}
+\definecolor{ink}{RGB}{52,66,82}
+\definecolor{acc}{RGB}{226,51,45}
+\begin{tikzpicture}[>=stealth, thick, font=\small, text=ink,
+  box/.style={fill=blk, minimum width=2.6cm, minimum height=0.85cm},
+  var/.style={draw=ink, circle, minimum size=0.8cm, inner sep=0pt},
+  arr/.style={->, draw=ink},
+  darr/.style={->, draw=ink, dashed}]
+  \node[var] (x) at (0,0) {$x$};
+  \node[box] (xe) at (0,1.6) {$x$-encoder};
+  \node[box] (pr) at (0,3.2) {predictor};
+  \node[var, draw=acc, text=acc] (z) at (-2.7,3.2) {$z$};
+  \node[var] (y) at (4.2,0) {$y$};
+  \node[box] (ye) at (4.2,1.6) {$y$-encoder};
+  \node[box, fill=acc!12, draw=acc, line width=1.4pt] (d) at (4.2,3.2) {$D(\hat{s}_y, s_y)$};
+  \draw[arr] (x) -- (xe);
+  \draw[arr] (xe) -- (pr);
+  \draw[arr, draw=acc] (z) -- (pr);
+  \draw[arr] (y) -- (ye);
+  \draw[darr] (pr) -- (d) node[midway, below] {$\hat{s}_y$};
+  \draw[darr] (ye) -- (d) node[midway, left] {$s_y$};
+\end{tikzpicture}

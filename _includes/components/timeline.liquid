@@ -1,0 +1,42 @@
+{%- comment -%}
+  Timeline component.
+  Usage: {% include components/timeline.liquid data="jepa" %}
+  Data:  _data/timelines/<data>.yml (short, title, authors, date YYYY-MM-DD, venue, url, studied, idea, optional next, optional key: true for a diamond marker)
+  Drag to pan, pinch or Ctrl + scroll to zoom, hover or tap a paper for its card. Several timelines per page are fine.
+{%- endcomment -%}
+{%- include components/_assets.liquid -%}
+{%- assign tl_name = include.data | default: page.timeline -%}
+{%- if site.data.timelines[tl_name] -%}
+<div class="pt-block">
+{%- assign tl_items = site.data.timelines[tl_name] | sort: "date" -%}
+<div class="pt-tools">
+<span class="pt-hint">Drag to pan. Pinch, or Ctrl + scroll, to zoom.</span>
+<button type="button" class="pt-btn" data-zoom="out" aria-label="Zoom out">&minus;</button>
+<button type="button" class="pt-btn" data-zoom="in" aria-label="Zoom in">+</button>
+<button type="button" class="pt-btn pt-reset" data-zoom="reset">Reset</button>
+</div>
+<div class="paper-timeline" data-paper-timeline>
+<div class="pt-axis" aria-hidden="true"></div>
+<ol class="pt-items">
+{%- for p in tl_items %}
+<li class="pt-item{% if p.studied %} is-studied{% endif %}{% if p.key %} is-key{% endif %}" data-date="{{ p.date }}">
+<button type="button" class="pt-mark" aria-expanded="false"><span class="pt-label">{{ p.short | escape }}</span><span class="pt-stem"></span><span class="pt-dot"></span><span class="pt-when">{{ p.date | date: "%b %Y" }}</span></button>
+<div class="pt-card" role="tooltip">
+<p class="pt-card-head"><strong>{{ p.short | escape }}</strong> <span>{{ p.venue | escape }} · {{ p.date | date: "%b %Y" }}</span></p>
+<p class="pt-card-title">{{ p.title | escape }}</p>
+<p class="pt-card-authors">{{ p.authors | escape }}</p>
+<p>{{ p.idea | escape }}</p>
+{%- if p.next %}
+<p class="pt-card-next">{{ p.next | escape }}</p>
+{%- endif %}
+<p class="pt-card-foot"><a href="{{ p.url }}">paper</a><span>{% if p.key %}key paper · {% endif %}{% if p.studied %}studied{% else %}not yet studied{% endif %}</span></p>
+</div>
+</li>
+{%- endfor %}
+</ol>
+<div class="pt-years" aria-hidden="true"></div>
+</div>
+</div>
+{%- else -%}
+<p class="component-error">Timeline data not found: _data/timelines/{{ tl_name }}.yml</p>
+{%- endif -%}
