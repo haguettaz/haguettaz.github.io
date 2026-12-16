@@ -2,7 +2,7 @@
 layout: page
 title: notes
 permalink: /notes/
-description: Reading notes, one timeline per subject.
+# description: Reading notes, one timeline per subject.
 nav: true
 nav_order: 1
 ---
