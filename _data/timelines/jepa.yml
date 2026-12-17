@@ -1,5 +1,15 @@
 # One entry per paper. date: first public release (arXiv v1 or equivalent), YYYY-MM-DD.
 # studied: true fills the dot. "next" (optional) says what later work reuses.
+# key: true (optional) draws the entry as a diamond.
+- short: CPC
+  title: "Representation Learning with Contrastive Predictive Coding"
+  authors: "Aaron van den Oord, Yazhe Li, Oriol Vinyals"
+  date: "2018-07-10"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/1807.03748"
+  studied: false
+  idea: "Encodes a sequence into latents, summarizes the past with an autoregressive context network, and predicts future latents instead of future inputs. Introduces the InfoNCE loss, a softmax over one positive and many negatives that lower-bounds mutual information. Tested on audio, images, text, and reinforcement learning."
+  next: "InfoNCE is the loss of MoCo and SimCLR, and predicting in latent space anticipates JEPA. The closest of these papers to time series."
 - short: MoCo
   title: "Momentum Contrast for Unsupervised Visual Representation Learning"
   authors: "Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, Ross Girshick"
@@ -8,15 +18,7 @@
   url: "https://arxiv.org/abs/1911.05722"
   studied: true
   idea: "Contrastive learning as dictionary look-up with the InfoNCE loss. A queue of past keys decouples dictionary size from batch size, and a key encoder updated as an exponential moving average of the query encoder (no gradient) keeps the queued keys consistent."
-  next: "The EMA target encoder returns in BYOL, DINO, I-JEPA and V-JEPA."
-- short: SimCLR
-  title: "A Simple Framework for Contrastive Learning of Visual Representations"
-  authors: "Ting Chen, Simon Kornblith, Mohammad Norouzi, Geoffrey Hinton"
-  date: "2020-02-13"
-  venue: "ICML 2020"
-  url: "https://arxiv.org/abs/2002.05709"
-  studied: true
-  idea: "In-batch negatives only, no queue or momentum encoder. Strong augmentations, a projection head and large batches carry most of the performance."
+  next: "The EMA target encoder returns in BYOL, DINO, I-JEPA, and V-JEPA."
 - short: BYOL
   title: "Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning"
   authors: "Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin Tallec, Pierre H. Richemond, et al."
@@ -24,48 +26,24 @@
   venue: "NeurIPS 2020"
   url: "https://arxiv.org/abs/2006.07733"
   studied: false
-  key: true
   idea: "No negatives: an online network with a predictor regresses the output of an EMA target network, and does not collapse in practice."
-- short: SwAV
-  title: "Unsupervised Learning of Visual Features by Contrasting Cluster Assignments"
-  authors: "Mathilde Caron, Ishan Misra, Julien Mairal, Priya Goyal, Piotr Bojanowski, Armand Joulin"
-  date: "2020-06-17"
-  venue: "NeurIPS 2020"
-  url: "https://arxiv.org/abs/2006.09882"
-  studied: true
-  idea: "Online clustering: one view predicts the prototype assignment of another, with balanced assignments (Sinkhorn-Knopp) preventing collapse."
-- short: SimSiam
-  title: "Exploring Simple Siamese Representation Learning"
-  authors: "Xinlei Chen, Kaiming He"
-  date: "2020-11-20"
-  venue: "CVPR 2021"
-  url: "https://arxiv.org/abs/2011.10566"
+- short: VICReg
+  title: "VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning"
+  authors: "Adrien Bardes, Jean Ponce, Yann LeCun"
+  date: "2021-05-11"
+  venue: "ICLR 2022"
+  url: "https://arxiv.org/abs/2105.04906"
   studied: false
-  idea: "The EMA is not needed to avoid collapse: a predictor plus a stop-gradient on one branch is enough."
-- short: Barlow Twins
-  title: "Barlow Twins: Self-Supervised Learning via Redundancy Reduction"
-  authors: "Jure Zbontar, Li Jing, Ishan Misra, Yann LeCun, Stéphane Deny"
-  date: "2021-03-04"
-  venue: "ICML 2021"
-  url: "https://arxiv.org/abs/2103.03230"
-  studied: false
-  idea: "Collapse prevented by a loss on embedding statistics: the cross-correlation matrix of two views is pushed toward the identity."
-- short: DINO
-  title: "Emerging Properties in Self-Supervised Vision Transformers"
-  authors: "Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou, Julien Mairal, Piotr Bojanowski, Armand Joulin"
-  date: "2021-04-29"
-  venue: "ICCV 2021"
-  url: "https://arxiv.org/abs/2104.14294"
-  studied: false
-  idea: "Self-distillation: a student ViT matches the centered, sharpened output of an EMA teacher across multi-crop views."
+  idea: "Prevents collapse with three terms on the embeddings of two views: invariance (their distance), variance (a hinge keeping each dimension's standard deviation above a threshold), and covariance (decorrelating dimensions). No negatives, EMA, stop-gradient, or predictor needed."
+  next: "The regularizer LeCun's 2022 paper proposes for training JEPAs, and the bridge to LeJEPA's SIGReg."
 - short: LeCun 2022
+  key: true
   title: "A Path Towards Autonomous Machine Intelligence"
   authors: "Yann LeCun"
   date: "2022-06-27"
   venue: "OpenReview position paper"
   url: "https://openreview.net/forum?id=BZ5a1r-kVsf"
   studied: false
-  key: true
   idea: "Coins the name JEPA: predict the representation of one input from that of another, in latent space. Proposes H-JEPA, a stack of JEPAs at increasing time scales, as the building block of a hierarchical world model for planning."
 - short: I-JEPA
   title: "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture"
@@ -74,17 +52,7 @@
   venue: "CVPR 2023"
   url: "https://arxiv.org/abs/2301.08243"
   studied: false
-  key: true
   idea: "From a visible context block, a predictor estimates the EMA target encoder's embeddings of masked target blocks, without hand-crafted augmentations."
-- short: DINOv2
-  title: "DINOv2: Learning Robust Visual Features without Supervision"
-  authors: "Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy V. Vo, Marc Szafraniec, et al. (Meta)"
-  date: "2023-04-14"
-  venue: "TMLR 2024"
-  url: "https://arxiv.org/abs/2304.07193"
-  studied: false
-  idea: "Scales DINO to a 1B-parameter ViT trained on 142M automatically curated images, adding iBOT's masked-patch prediction and a KoLeo regularizer that spreads features, then distills into smaller models."
-  next: "Builds on DINO's EMA teacher; the masked-patch target in latent space is the same ingredient I-JEPA isolates."
 - short: V-JEPA
   title: "Revisiting Feature Prediction for Learning Visual Representations from Video"
   authors: "Adrien Bardes, Quentin Garrido, Jean Ponce, Xinlei Chen, Michael Rabbat, Yann LeCun, Mahmoud Assran, Nicolas Ballas"
@@ -92,17 +60,16 @@
   venue: "TMLR 2024"
   url: "https://arxiv.org/abs/2404.08471"
   studied: false
-  key: true
   idea: "I-JEPA extended to video: masked spatio-temporal regions predicted in feature space, with feature prediction as the only objective."
-- short: DINOv3
-  title: "DINOv3"
-  authors: "Oriane Siméoni, Huy V. Vo, Maximilian Seitzer, et al. (26 authors, Meta)"
-  date: "2025-08-13"
-  venue: "NeurIPS 2026"
-  url: "https://arxiv.org/abs/2508.10104"
+- short: V-JEPA 2
+  title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning"
+  authors: "Mido Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, et al. (Meta, incl. Yann LeCun, Michael Rabbat, Nicolas Ballas)"
+  date: "2025-06-11"
+  venue: "preprint"
+  url: "https://arxiv.org/abs/2506.09985"
   studied: false
-  idea: "Scales DINOv2 to a 7B-parameter ViT and larger curated data, and adds Gram anchoring: patch-feature similarity matrices are kept close to those of an earlier checkpoint, so dense features stop degrading during long training."
-  next: "Shows that the EMA-teacher recipe needs an explicit fix for dense features at scale."
+  idea: "V-JEPA pretrained on over a million hours of video and images. An action-conditioned version, V-JEPA 2-AC, is post-trained on under 62 hours of unlabeled robot video and plans pick-and-place toward image goals on Franka arms in new labs, zero-shot, with no task-specific training or reward."
+  next: "First JEPA used as a world model for planning on real robots."
 - short: LeJEPA
   title: "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics"
   authors: "Randall Balestriero, Yann LeCun"
@@ -110,17 +77,7 @@
   venue: "preprint"
   url: "https://arxiv.org/abs/2511.08544"
   studied: false
-  key: true
   idea: "The isotropic Gaussian is argued to be the optimal embedding distribution; SIGReg enforces it, removing EMA and stop-gradient."
-- short: DirectPred
-  title: "Understanding self-supervised learning dynamics without contrastive pairs"
-  authors: "Yuandong Tian, Xinlei Chen, Surya Ganguli"
-  date: "2021-02-12"
-  venue: "ICML 2021"
-  url: "https://arxiv.org/abs/2102.06810"
-  studied: false
-  idea: "Analyzes the learning dynamics of BYOL and SimSiam in linear networks to explain why they do not collapse without negative pairs. The theory accounts for the roles of the predictor, the stop-gradient, the EMA and weight decay, and shows that the predictor aligns with the eigenspace of the representation correlation matrix. DirectPred sets the linear predictor from these statistics instead of training it, and matches a two-layer predictor on ImageNet."
-  next: "The first theory of non-collapse in predictor-based methods, the family I-JEPA and V-JEPA belong to."
 - short: LeWM
   title: "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels"
   authors: "Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, Randall Balestriero"
@@ -129,83 +86,3 @@
   url: "https://arxiv.org/abs/2603.19312"
   studied: false
   idea: "World model trained end to end from pixels with two losses, next-embedding prediction and a Gaussian regularizer, with no EMA or pre-trained encoder."
-- short: INTACT
-  title: "INTACT: Isomorphic Intent-to-Action Learning for Search-Free World Models"
-  authors: "Junhan Sun, Hao Zhao, Guofeng Zhang"
-  date: "2026-07-28"
-  venue: "preprint"
-  url: "https://arxiv.org/abs/2607.26056"
-  studied: false
-  idea: "The JEPA predictor maps a latent intent (a state change or displacement toward a goal) to an action, giving a policy without planning search."
-- short: H-JEPA
-  title: "H-JEPA: End-to-End Learning of Hierarchical World Models for Visual Planning"
-  authors: "Wancong Zhang, Basile Terver, Michael Rabbat, Yann LeCun, Randall Balestriero"
-  date: "2026-10-05"
-  venue: "preprint"
-  url: "https://arxiv.org/abs/2610.06805"
-  studied: false
-  idea: "First end-to-end implementation of the hierarchical JEPA proposed in LeCun's 2022 position paper: a stack of action-conditioned JEPA world models, each predicting over a coarser time stride in its own latent space. Planning runs top-down, each level's predictions serving as subgoals for the level below; on Visual AntMaze, three levels raise success from 18% to 73% with less planner compute."
-  next: "Its first level is LeWM, and its inverse-dynamics term follows PLDM."
-- short: PRH
-  title: "Proving and Improving the Platonic Representation Hypothesis with JEPAs"
-  authors: "Randall Balestriero, Yann LeCun"
-  date: "2026-10-29"
-  venue: "preprint"
-  url: "https://arxiv.org/abs/2610.39302"
-  studied: false
-  idea: "Proves that JEPAs trained separately on different modalities learn the same representation up to a rotation when positive pairs are two views of one scene, with bounded misalignment otherwise. A 109M-parameter text JEPA aligns with vision encoders better than LLMs up to 72B."
-  next: "Theory from the LeJEPA authors: the choice of views, more than scale, decides what a JEPA learns."
-- short: PRH critique
-  title: "Same-State Pairs Make One JEPA Proof of the Platonic Representation Hypothesis Vacuous"
-  authors: "Xin Li"
-  date: "2026-11-13"
-  venue: "preprint"
-  url: "https://arxiv.org/abs/2611.16182"
-  studied: false
-  idea: "Critique of the Platonic JEPA paper: when positive pairs are views of the same world state, the pairing kernel is the identity, so every centered, whitened function of the state is a global minimizer and the uniqueness the theorem needs fails. Only the paper's lower bound on misalignment survives."
-  next: "Replaces the claimed theorem with a map of what removes the rotation and permutation ambiguity: paired samples, anchors, calibrated noise."
-- short: SADL
-  title: "SADL: On the Demand-Supply Geometry of Representation Collapse"
-  authors: "Junhan Sun, Yigui Feng, Mingzhe Liu, Haoyan Xu, Lei Ye, Ziqi Han, Hanru Bai, Yanzhao Zhang, Hao Zhao, Guofeng Zhang"
-  date: "2026-11-16"
-  venue: "preprint"
-  url: "https://arxiv.org/abs/2611.21596"
-  studied: false
-  idea: "Supply and Demand Loss: collapse arises when a batch-normalized projector demands more representation differences than the encoder supplies; the encoder is constrained only then."
-- short: CPC
-  title: "Representation Learning with Contrastive Predictive Coding"
-  authors: "Aaron van den Oord, Yazhe Li, Oriol Vinyals"
-  date: "2018-07-10"
-  key: true
-  venue: "preprint"
-  url: "https://arxiv.org/abs/1807.03748"
-  studied: false
-  idea: "Encodes a sequence into latents, summarizes the past with an autoregressive context network, and predicts future latents rather than future inputs. Introduces the InfoNCE loss, a softmax over one positive and many negatives that lower-bounds mutual information. Tested on audio, images, text and reinforcement learning."
-  next: "InfoNCE is the loss of MoCo and SimCLR, and predicting in latent space anticipates JEPA. The closest of these papers to time series."
-- short: MoCo v2
-  title: "Improved Baselines with Momentum Contrastive Learning"
-  authors: "Xinlei Chen, Haoqi Fan, Ross Girshick, Kaiming He"
-  date: "2020-03-09"
-  venue: "technical report"
-  url: "https://arxiv.org/abs/2003.04297"
-  studied: true
-  idea: "Adds two SimCLR ingredients to MoCo, an MLP projection head and stronger augmentation (including blur), plus a cosine learning-rate schedule. Reaches 71.1% ImageNet linear top-1 with a ResNet-50 after 800 epochs, at batch size 256."
-  next: "Shows that the queue and momentum encoder match SimCLR without large batches."
-- short: SimCLR v2
-  title: "Big Self-Supervised Models are Strong Semi-Supervised Learners"
-  authors: "Ting Chen, Simon Kornblith, Kevin Swersky, Mohammad Norouzi, Geoffrey Hinton"
-  date: "2020-06-17"
-  venue: "NeurIPS 2020"
-  url: "https://arxiv.org/abs/2006.10029"
-  studied: false
-  idea: "Pretrains much larger ResNets with SimCLR and a deeper projection head, fine-tunes on a few labels, then distills into smaller networks using unlabeled data. Bigger self-supervised models are more label-efficient: 73.9% ImageNet top-1 with 1% of the labels."
-  next: "Self-supervised pretraining as the first step of a semi-supervised pipeline."
-- short: MoCo v3
-  title: "An Empirical Study of Training Self-Supervised Vision Transformers"
-  authors: "Xinlei Chen, Saining Xie, Kaiming He"
-  date: "2021-04-05"
-  venue: "ICCV 2021"
-  url: "https://arxiv.org/abs/2104.02057"
-  studied: false
-  idea: "Drops the queue and uses large-batch in-batch negatives with a momentum encoder and a prediction head. Studies why self-supervised ViT training is unstable and stabilizes it by freezing the random patch-projection layer."
-  next: "Brings the momentum encoder to Vision Transformers, the backbone of DINO, I-JEPA and V-JEPA."
